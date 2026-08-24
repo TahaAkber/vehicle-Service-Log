@@ -9,7 +9,7 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/images/app-icon.png",
-      "bundleIdentifier": "com.anonymous.vehicleServiceLog"
+      "bundleIdentifier": "com.app.vehicleServiceLog"
     },
     "android": {
       "adaptiveIcon": {
@@ -23,7 +23,7 @@
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
       "blockedPermissions": ["android.permission.RECORD_AUDIO"],
-      "package": "com.anonymous.vehicleServiceLog"
+      "package": "com.app.vehicleServiceLog"
     },
     "web": {
       "output": "static",
