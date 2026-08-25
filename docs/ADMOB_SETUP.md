@@ -1,8 +1,13 @@
 # AdMob setup
 
 The app uses an anchored adaptive banner above the bottom navigation on Home,
-Analytics, and History. Ads are intentionally hidden from authentication and the
-active Ride screen.
+Analytics, and History. It also preloads an app-open ad for eligible warm starts.
+Ads are intentionally hidden from authentication and the active Ride screen.
+
+App-open ads are not shown on the first two authenticated launches, are only
+shown when returning from the background, and have a four-hour frequency cap.
+This avoids surprising users during a cold start and follows Google's app-open
+guidance.
 
 ## Test ads
 
@@ -26,6 +31,8 @@ ADMOB_ANDROID_APP_ID=ca-app-pub-XXXXXXXXXXXXXXXX~XXXXXXXXXX
 ADMOB_IOS_APP_ID=ca-app-pub-XXXXXXXXXXXXXXXX~XXXXXXXXXX
 EXPO_PUBLIC_ADMOB_ANDROID_BANNER_ID=ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX
 EXPO_PUBLIC_ADMOB_IOS_BANNER_ID=ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX
+EXPO_PUBLIC_ADMOB_ANDROID_APP_OPEN_ID=ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX
+EXPO_PUBLIC_ADMOB_IOS_APP_OPEN_ID=ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX
 ```
 
 App IDs contain `~`; ad unit IDs contain `/`. The app config stops a live build

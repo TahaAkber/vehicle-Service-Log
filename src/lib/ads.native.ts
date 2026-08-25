@@ -13,6 +13,13 @@ const liveBannerId = Platform.select({
 
 export const bannerAdUnitId = useTestAds ? TestIds.BANNER : liveBannerId;
 
+const liveAppOpenId = Platform.select({
+  android: process.env.EXPO_PUBLIC_ADMOB_ANDROID_APP_OPEN_ID,
+  ios: process.env.EXPO_PUBLIC_ADMOB_IOS_APP_OPEN_ID,
+});
+
+export const appOpenAdUnitId = useTestAds ? TestIds.APP_OPEN : liveAppOpenId;
+
 let initializationPromise: Promise<boolean> | undefined;
 
 export function initializeMobileAds(): Promise<boolean> {

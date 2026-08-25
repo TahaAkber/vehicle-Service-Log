@@ -1,18 +1,23 @@
 import { useEffect } from "react";
-import { Stack } from "expo-router";
+import { Stack, usePathname } from "expo-router";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 
 import { VehicleStoreProvider } from "./data/vehicleStore";
 import { AuthProvider, useAuth } from "../providers/AuthProvider";
 import { initializeMobileAds } from "../lib/ads";
+import { useAppOpenAd } from "../lib/useAppOpenAd";
 import "./data/rideTracker";
 
 function RootNavigator() {
   const { session, isLoading, isRecovery } = useAuth();
+  const pathname = usePathname();
+  const adsEnabled = Boolean(session) && !isRecovery;
+
+  useAppOpenAd(adsEnabled, !pathname.endsWith("/ride"));
 
   useEffect(() => {
-    if (session && !isRecovery) void initializeMobileAds();
-  }, [session, isRecovery]);
+    if (adsEnabled) void initializeMobileAds();
+  }, [adsEnabled]);
 
   if (isLoading) {
     return (
