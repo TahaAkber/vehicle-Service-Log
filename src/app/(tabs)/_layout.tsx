@@ -1,6 +1,9 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
+import { StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import AdBanner from "../../components/AdBanner";
 
 const COLORS = {
   background: "#070C18",
@@ -31,14 +34,20 @@ export default function TabLayout() {
         tabBarInactiveTintColor: COLORS.inactive,
         tabBarHideOnKeyboard: true,
         tabBarStyle: {
-          height: 60 + insets.bottom,
-          paddingTop: 7,
+          height: (route.name === "ride" ? 60 : 110) + insets.bottom,
+          paddingTop: route.name === "ride" ? 7 : 57,
           paddingBottom: Math.max(insets.bottom, 8),
           backgroundColor: COLORS.surface,
           borderTopWidth: 1,
           borderTopColor: COLORS.border,
           elevation: 0,
         },
+        tabBarBackground: () =>
+          route.name === "ride" ? null : (
+            <View style={styles.adArea}>
+              <AdBanner />
+            </View>
+          ),
         tabBarLabelStyle: { fontSize: 10, fontWeight: "700" },
         tabBarIcon: ({ focused, color, size }) => {
           const icon = icons[route.name] ?? icons.index;
@@ -59,3 +68,11 @@ export default function TabLayout() {
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  adArea: {
+    alignItems: "center",
+    height: 50,
+    backgroundColor: COLORS.background,
+  },
+});
