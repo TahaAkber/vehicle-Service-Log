@@ -283,6 +283,17 @@ export async function setAutoTracking(config: AutoTrackingConfig | null) {
   ]);
 }
 
+export async function eraseRideTracking() {
+  await AsyncStorage.removeItem(AUTO_CONFIG_KEY);
+  if (await Location.hasStartedGeofencingAsync(COMMUTE_GEOFENCE_TASK)) {
+    await Location.stopGeofencingAsync(COMMUTE_GEOFENCE_TASK);
+  }
+  if (await Location.hasStartedLocationUpdatesAsync(RIDE_LOCATION_TASK)) {
+    await Location.stopLocationUpdatesAsync(RIDE_LOCATION_TASK);
+  }
+  await AsyncStorage.multiRemove([ACTIVE_RIDE_KEY, COMPLETED_RIDES_KEY, AUTO_CONFIG_KEY]);
+}
+
 if (!TaskManager.isTaskDefined(RIDE_LOCATION_TASK)) {
   TaskManager.defineTask<LocationTaskData>(RIDE_LOCATION_TASK, async ({ data, error }) => {
     if (error || !data?.locations?.length) return;

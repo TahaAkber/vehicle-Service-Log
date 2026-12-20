@@ -5,6 +5,7 @@ import {
   ActivityIndicator,
   Alert,
   Image,
+  Linking,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -267,6 +268,9 @@ export default function AuthScreen() {
             <Ionicons name="cloud-offline-outline" size={16} color={C.green} />
             <Text style={styles.offlineText}>Once signed in, logs work offline and sync automatically when internet returns.</Text>
           </View>
+          <Pressable accessibilityRole="link" style={{ padding: 14, alignItems: "center" }} onPress={() => Linking.openURL("https://vehicle-service-logs.cymbtiote.chatgpt.site/privacy/")}>
+            <Text style={{ color: C.cyan, fontSize: 14 }}>Privacy policy & support</Text>
+          </Pressable>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

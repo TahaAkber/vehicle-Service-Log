@@ -9,6 +9,11 @@
     },
     "production": {
       "environment": "production",
+      "env": {
+        "EXPO_PUBLIC_ADMOB_ANDROID_APP_ID": "ca-app-pub-7986857899943003~5705623327",
+        "EXPO_PUBLIC_ADMOB_ANDROID_BANNER_ID": "ca-app-pub-7986857899943003/6032926381",
+        "ADMOB_CONSENT_CONFIGURED": "true"
+      },
       "autoIncrement": true
     }
   }

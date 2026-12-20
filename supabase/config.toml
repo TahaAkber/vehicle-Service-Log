@@ -4,6 +4,11 @@
 # working directory name when running `supabase init`.
 project_id = "vehicle-Service-Log"
 
+[functions.delete-account]
+# This function validates the Bearer token with auth.getUser before deletion.
+# This supports current publishable keys without relying on the legacy gateway verifier.
+verify_jwt = false
+
 [api]
 enabled = true
 # Port to use for the API URL.

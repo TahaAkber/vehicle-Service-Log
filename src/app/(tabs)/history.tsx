@@ -1,5 +1,6 @@
 import HistoryScreen from "../components/HistoryScreen";
+import MonetizedScreen from "../../components/MonetizedScreen";
 
 export default function HistoryTab() {
-  return <HistoryScreen />;
+  return <MonetizedScreen><HistoryScreen /></MonetizedScreen>;
 }

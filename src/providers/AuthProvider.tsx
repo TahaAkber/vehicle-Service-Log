@@ -1,4 +1,5 @@
 import type { Session, User } from "@supabase/supabase-js";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Linking from "expo-linking";
 import * as WebBrowser from "expo-web-browser";
 import {
@@ -12,6 +13,7 @@ import {
 } from "react";
 
 import { isSupabaseConfigured, supabase } from "../lib/supabase";
+import { eraseRideTracking } from "../app/data/rideTracker";
 
 WebBrowser.maybeCompleteAuthSession();
 
@@ -29,6 +31,7 @@ type AuthContextValue = {
   sendPasswordReset: (email: string) => Promise<void>;
   updatePassword: (password: string) => Promise<void>;
   signOut: () => Promise<void>;
+  deleteAccount: () => Promise<void>;
   clearRecovery: () => void;
 };
 
@@ -162,6 +165,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (error) throw new Error(authError(error.message));
   }, []);
 
+  const deleteAccount = useCallback(async () => {
+    ensureConfigured();
+    const { data, error } = await supabase.functions.invoke("delete-account", {
+      body: { confirmation: "DELETE" },
+    });
+    if (error || !data?.deleted) {
+      let message = "Account deletion is unavailable. Please contact support or try again.";
+      if (error && "context" in error && error.context instanceof Response) {
+        try { message = (await error.context.json()).error ?? message; } catch { /* use fallback */ }
+      }
+      throw new Error(message);
+    }
+    await eraseRideTracking().catch(() => undefined);
+    await supabase.auth.signOut({ scope: "local" });
+    setSession(null);
+    const keys = await AsyncStorage.getAllKeys();
+    await AsyncStorage.multiRemove(keys.filter((key) => key.startsWith("vehicle-service-log/")));
+  }, [ensureConfigured]);
+
   const value = useMemo<AuthContextValue>(() => ({
     session,
     user: session?.user ?? null,
@@ -174,8 +196,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     sendPasswordReset,
     updatePassword,
     signOut,
+    deleteAccount,
     clearRecovery: () => setIsRecovery(false),
-  }), [isLoading, isRecovery, session, signIn, signInWithSocial, signOut, signUp, sendPasswordReset, updatePassword]);
+  }), [isLoading, isRecovery, session, signIn, signInWithSocial, signOut, deleteAccount, signUp, sendPasswordReset, updatePassword]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
